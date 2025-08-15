@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Agent{% endblock %}
+
+{% block content %}
+    <h2>Edit Agent</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="{{ form.username.id_for_label }}">Username:</label>
+            <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" 
+                   value="{{ form.username.value }}" required>
+            {% if form.username.errors %}
+                <span>{{ form.username.errors }}</span>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.email.id_for_label }}">Email:</label>
+            <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}" 
+                   value="{{ form.email.value }}">
+            {% if form.email.errors %}
+                <span>{{ form.email.errors }}</span>
+            {% endif %}
+        </div>
+        
+        
+        <div>
+            <button type="submit">Update</button>
+            <a href="{% url 'agents' %}">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

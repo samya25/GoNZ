@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tour List</h1>
+<ul>
+  {% for tour in object_list %}
+    <li>{{ tour.name }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

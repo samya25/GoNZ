@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+
+{% if form.errors %}
+    <p style="color: red;">Your username and password didn't match. Please try again.</p>
+{% endif %}
+
+{% if next %}
+    {% if user.is_authenticated %}
+        <p style="color: orange;">Your account doesn't have access to this page. Please login with an account that has access.</p>
+    {% else %}
+        <p>Please login to see this page.</p>
+    {% endif %}
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    <p>
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" required autofocus>
+    </p>
+
+    <p>
+        <label for="{{ form.password.id_for_label }}">Password:</label>
+        <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" required>
+    </p>
+
+    <p>
+        <button type="submit">Login</button>
+    </p>
+
+    <input type="hidden" name="next" value="{{ next }}">
+</form>
+
+<p><a href="{% url 'password_reset' %}">Forgot password?</a></p>
+<p>Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+
+{% endblock %}

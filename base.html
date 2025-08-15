@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+    
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+        }
+    
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+    
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+    
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+    
+        
+        }
+    </style>
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GONZ{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>GONZ</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'tours' %}">Tours</a></li>
+                    <li><a href="{% url 'tour-create' %}">Create Tour</a></li>
+                    {% if user.groups.all.0.name == 'Admin' or user.groups.all.0.name == 'Manager' %}
+                        <li><a href="{% url 'agents' %}">Agents</a></li>
+                    {% endif %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Logout</button>
+                    </form>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'signup' %}">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+
+</body>
+</html>
